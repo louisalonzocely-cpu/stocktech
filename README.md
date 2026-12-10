@@ -2,9 +2,9 @@
 
 # StockTech
 
-### Control total de tu inventario, en tiempo real
+### Inventario, ventas y facturación en un solo lugar
 
-**Backend robusto para la gestión de productos, existencias y movimientos de stock.**
+**Backend robusto para gestionar productos, existencias, ventas y facturación.**
 
 [![Estado](https://img.shields.io/badge/ESTADO-EN%20DESARROLLO-yellow?style=for-the-badge)](#roadmap)
 [![Java](https://img.shields.io/badge/JAVA-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
@@ -14,8 +14,8 @@
 
 <br/>
 
-> **StockTech** convierte el caos del inventario en información clara y accionable.
-> Productos, entradas, salidas y alertas de stock, todo bajo una API segura y escalable.
+> **StockTech** conecta tu inventario con tus ventas y tu facturación.
+> Productos, existencias, clientes, ventas y facturas, todo bajo una API segura y escalable.
 
 </div>
 
@@ -24,6 +24,7 @@
 ## Tabla de contenido
 
 - [Descripción general](#descripción-general)
+- [Módulos](#módulos)
 - [Características](#características)
 - [Stack tecnológico](#stack-tecnológico)
 - [Arquitectura](#arquitectura)
@@ -41,7 +42,7 @@
 
 ## Descripción general
 
-**StockTech** es la base de un sistema de gestión de inventario pensado para pequeñas y medianas empresas que necesitan saber, en todo momento, qué tienen, cuánto tienen y cuándo deben reabastecerse.
+**StockTech** es la base de un sistema de gestión comercial pensado para pequeñas y medianas empresas que necesitan controlar su inventario, registrar sus ventas y emitir su facturación desde un mismo lugar. Saber qué hay, cuánto se vende y qué se factura deja de ser un problema cuando todo está conectado.
 
 Este repositorio corresponde a la **primera versión (V1) del backend** y se encuentra en construcción activa. La arquitectura ya está preparada para crecer de forma ordenada: API REST, persistencia relacional, validación de datos y seguridad desde el primer día.
 
@@ -54,6 +55,21 @@ Este repositorio corresponde a la **primera versión (V1) del backend** y se enc
 | **Framework** | Spring Boot 4.2.0 |
 | **Base de datos** | PostgreSQL |
 | **Build** | Maven (wrapper incluido) |
+| **Módulos** | Inventario · Ventas · Facturación |
+
+---
+
+## Módulos
+
+StockTech integra tres módulos que trabajan como un solo sistema: lo que entra al inventario se puede vender, y cada venta se convierte en una factura.
+
+| Módulo | Qué resuelve |
+| :--- | :--- |
+| **Inventario** | Productos, categorías, proveedores, existencias, entradas, salidas y alertas de stock bajo. |
+| **Ventas** | Registro de clientes y ventas, detalle de productos vendidos, descuento de stock y seguimiento de ingresos. |
+| **Facturación** | Generación de facturas asociadas a cada venta, numeración, cálculo de subtotales, impuestos y totales, y control de su estado. |
+
+> Una venta descuenta existencias; una factura deja constancia de lo cobrado. Todo queda trazado.
 
 ---
 
@@ -65,6 +81,12 @@ La arquitectura de StockTech está diseñada para soportar:
 - **Control de existencias** mediante entradas, salidas y ajustes de inventario.
 - **Alertas de stock bajo** para anticipar el reabastecimiento.
 - **Organización por categorías y proveedores** para un catálogo ordenado.
+- **Gestión de clientes** con sus datos de contacto y su historial de compras.
+- **Registro de ventas** con detalle de productos, cantidades y precios.
+- **Descuento automático de stock** al confirmar cada venta.
+- **Facturación** con generación de facturas, numeración y control de estado.
+- **Cálculo de subtotales, impuestos y totales** en cada operación.
+- **Trazabilidad completa** entre inventario, venta y factura.
 - **Validación de datos** en cada solicitud, evitando información corrupta.
 - **API REST** clara, predecible y fácil de consumir desde cualquier cliente.
 - **Seguridad integrada** con autenticación y autorización por roles.
@@ -116,7 +138,7 @@ La seguridad no es un añadido: forma parte del núcleo del proyecto.
 - Integración con **OAuth2** para proveedores de identidad modernos.
 - Soporte para **SAML 2.0** en entornos empresariales.
 - Validación estricta de las entradas para reducir riesgos.
-- Control de acceso por roles para proteger la información del inventario.
+- Control de acceso por roles para proteger la información del inventario, las ventas y la facturación.
 
 ---
 
@@ -184,10 +206,16 @@ La aplicación se configura mediante variables de entorno o el archivo de propie
 - [x] Configuración base del proyecto con Spring Boot
 - [x] Dependencias de persistencia, seguridad, validación y web
 - [x] Conexión preparada para PostgreSQL
-- [ ] Modelo de dominio (productos, categorías, proveedores y movimientos)
+- [ ] Modelo de dominio (productos, categorías, proveedores, clientes, movimientos, ventas y facturas)
 - [ ] CRUD completo de productos e inventario
 - [ ] Registro de entradas, salidas y ajustes de stock
 - [ ] Alertas automáticas de stock mínimo
+- [ ] Gestión de clientes
+- [ ] Registro de ventas con detalle de productos
+- [ ] Descuento automático de stock al confirmar una venta
+- [ ] Generación y numeración de facturas
+- [ ] Cálculo de subtotales, impuestos y totales
+- [ ] Reportes de ventas y facturación
 - [ ] Autenticación con JWT y roles de usuario
 - [ ] Documentación interactiva con OpenAPI / Swagger
 - [ ] Pruebas unitarias e integración
@@ -209,7 +237,7 @@ Las contribuciones son bienvenidas y ayudan a que StockTech crezca.
 
 ## Contexto académico
 
-StockTech nace como proyecto formativo del programa **Análisis y Desarrollo de Software (ADSO)** del **SENA**. Su objetivo es aplicar buenas prácticas de ingeniería de software en un caso real: la gestión eficiente de inventarios.
+StockTech nace como proyecto formativo del programa **Análisis y Desarrollo de Software (ADSO)** del **SENA**. Su objetivo es aplicar buenas prácticas de ingeniería de software en un caso real: la gestión eficiente de inventarios, ventas y facturación.
 
 ---
 
@@ -221,6 +249,6 @@ Proyecto de carácter **académico y educativo**. Para usos comerciales o distri
 
 <div align="center">
 
-**StockTech** — menos incertidumbre, más control sobre tu inventario.
+**StockTech** — menos incertidumbre, más control sobre tu inventario, tus ventas y tu facturación.
 
 </div>
