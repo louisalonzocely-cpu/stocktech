@@ -21,13 +21,18 @@ public class AuthService {
           throw new RuntimeException("El usuario ya existe");
       }
 
+      if (usuarioRepository.existsByUsuario(req.getEmail())) {
+          throw new RuntimeException("El email ya esta registrado");
+      }
+
       Usuario u = Usuario.builder()
                   .usuario(req.getUsuario())
                   .contrasenia(passwordEncoder.encode(req.getContrasenia()))
                   .nombre(req.getNombre())
                   .apellido(req.getApellido())
+                  .email(req.getEmail())
                   .activo(true)
-                  .rol("USER")
+                  .rol("VENDEDOR")
                   .build();
 
       return usuarioRepository.save(u);
