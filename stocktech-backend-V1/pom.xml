@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.2.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>co.edu.sena.adso</groupId>
 	<artifactId>stocktech-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>stocktech-backend</name>
-	<description/>
-	<url/>
+	<description />
+	<url />
 	<licenses>
-		<license/>
+		<license />
 	</licenses>
 	<developers>
-		<developer/>
+		<developer />
 	</developers>
 	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
+		<connection />
+		<developerConnection />
+		<tag />
+		<url />
 	</scm>
 	<properties>
 		<java.version>21</java.version>
@@ -94,6 +95,24 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
+		</dependency>
+		<dependency> <!-- Inicio de la dependencia JWT -->
+			<groupId>io.jsonwebtoken</groupId> <!-- Grupo/organización de la librería JJWT -->
+			<artifactId>jjwt-api</artifactId>   <!-- API: Interfaces y clases para crear/leer tokens -->
+			<version>0.12.6</version>           <!-- Versión fija de JJWT -->
+		</dependency> <!-- Fin de la dependencia de la API -->
+
+		<dependency> <!-- Dependencia de implementación (el código que ejecuta la API) -->
+			<groupId>io.jsonwebtoken</groupId> <!-- Mismo grupo JJWT -->
+			<artifactId>jjwt-impl</artifactId> <!-- Implementación interna -->
+			<version>0.12.6</version>           <!-- Debe coincidir con jjwt-api -->
+			<scope>runtime</scope>              <!-- Solo se usa al ejecutar, no al compilar -->
+		</dependency> <!-- Fin -->
+		<dependency> <!-- Dependencia del serializador JSON (Jackson) para JJWT -->
+			<groupId>io.jsonwebtoken</groupId> <!-- Mismo grupo JJWT -->
+			<artifactId>jjwt-jackson</artifactId> <!-- Convierte el payload del token a/from JSON -->
+			<version>0.12.6</version>           <!-- Misma versión -->
+			<scope>runtime</scope>              <!-- Solo en runtime -->
 		</dependency>
 	</dependencies>
 
