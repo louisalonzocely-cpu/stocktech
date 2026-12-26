@@ -21,7 +21,7 @@ public class SecurityConfig {
   public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
       http.csrf(csrf -> csrf.disable()) //API REST stateless: desactivado CSRF
           .authorizeHttpRequests(auth -> auth
-                                .requestMatchers("/api/auth/**").permitAll()
+                                .requestMatchers("/api/auth/**", "/error").permitAll()
                                 .anyRequest().authenticated());
       return http.build();
   }
