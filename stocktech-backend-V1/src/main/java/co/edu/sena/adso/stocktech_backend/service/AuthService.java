@@ -21,7 +21,7 @@ public class AuthService {
           throw new RuntimeException("El usuario ya existe");
       }
 
-      if (usuarioRepository.existsByUsuario(req.getEmail())) {
+      if (usuarioRepository.existsByEmail(req.getEmail())) {
           throw new RuntimeException("El email ya esta registrado");
       }
 
