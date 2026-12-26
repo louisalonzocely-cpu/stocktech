@@ -6,6 +6,9 @@ import co.edu.sena.adso.stocktech_backend.entity.Usuario;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
   Optional<Usuario>findByUsuario(String usuario);
+
   boolean existsByUsuario(String usuario);
+
+  boolean existsByEmail(String emial);
 
 }
