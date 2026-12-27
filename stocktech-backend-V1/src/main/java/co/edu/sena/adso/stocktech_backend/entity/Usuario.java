@@ -1,23 +1,19 @@
 package co.edu.sena.adso.stocktech_backend.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
-@Table(name = "usuarios") 
+@Table(
+  name = "usuarios",
+  uniqueConstraints = {
+    @UniqueConstraint(columnNames =  {"tenant_id", "usuario"}),
+    @UniqueConstraint(columnNames =  {"tenant_id", "email"}),
+    @UniqueConstraint(columnNames =  {"tenant_id", "identificacion"})
+  }
+) 
 @Getter @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@NoArgsConstructor @AllArgsConstructor @Builder
 public class Usuario {
     
   @Id
@@ -30,7 +26,7 @@ public class Usuario {
   @Column(name = "contrasenia", nullable = false)
   private String contrasenia;
 
-  @Column(unique = true)
+  @Column
   private String identificacion;
 
   private String nombre;
