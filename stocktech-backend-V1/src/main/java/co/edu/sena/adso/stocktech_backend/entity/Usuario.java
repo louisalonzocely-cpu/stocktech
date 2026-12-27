@@ -1,5 +1,7 @@
 package co.edu.sena.adso.stocktech_backend.entity;
 
+import org.hibernate.annotations.TenantId;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,6 +21,10 @@ public class Usuario {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
+
+  @org.hibernate.annotations.TenantId
+  @Column(name = "tenant_id", nullable = false)
+  private Long tenantId;
 
   @Column(nullable = false, unique = true)
   private String usuario;
