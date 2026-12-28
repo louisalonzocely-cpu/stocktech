@@ -1,7 +1,5 @@
 package co.edu.sena.adso.stocktech_backend.entity;
 
-import org.hibernate.annotations.TenantId;
-
 import jakarta.persistence.*;
 import lombok.*;
 
